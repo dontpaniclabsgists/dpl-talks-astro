@@ -1,0 +1,60 @@
+---
+import type { Talk } from '../lib/talks';
+import { slugify } from '../lib/talks';
+
+interface Props { talk: Talk }
+const { talk } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const href = `${base}talks-presentations/${talk.id}/`;
+const lead = talk.speakers[0];
+const searchText = [
+  talk.title,
+  talk.speakers.map((s) => s.name).join(' '),
+  talk.event.name,
+  talk.event.location ?? '',
+  talk.format,
+  talk.topics.join(' '),
+  talk.plainText,
+].join(' ').toLowerCase();
+---
+<article
+  class="talk"
+  data-speakers={talk.speakers.map((s) => s.id).join(' ')}
+  data-topics={talk.topics.map(slugify).join(' ')}
+  data-format={slugify(talk.format)}
+  data-year={talk.year}
+  data-event={talk.event.id}
+  data-iso={talk.iso}
+  data-search={searchText}
+>
+  <div class="talk-speaker">
+    <img src={lead.photo} alt={lead.photoAlt} width="96" height="96" loading="lazy" decoding="async" />
+    <div class="talk-speaker-names">
+      {talk.speakers.map((s) => (
+        <button type="button" class="link-btn" data-filter-speaker={s.id}>{s.name}</button>
+      ))}
+    </div>
+  </div>
+  <div class="talk-body">
+    <p class="talk-meta">
+      <span class="pill pill-format">{talk.format}</span>
+      <span class="pill pill-upcoming" hidden>Upcoming</span>
+    </p>
+    <h2 class="talk-title"><a href={href}>{talk.title}</a></h2>
+    <p class="talk-when">
+      <time datetime={talk.iso}>{talk.displayDate}</time>
+      <span aria-hidden="true">|</span>
+      <button type="button" class="link-btn event-btn" data-filter-event={talk.event.id}>{talk.event.name}</button>
+      {talk.event.location && <span class="talk-loc">{talk.event.location}</span>}
+    </p>
+    {talk.plainText && <p class="talk-desc">{talk.plainText}</p>}
+    <div class="talk-foot">
+      <ul class="talk-topics" aria-label="Topics">
+        {talk.topics.map((t) => (
+          <li><button type="button" class="chip chip-sm" data-filter-topic={slugify(t)}>{t}</button></li>
+        ))}
+      </ul>
+      <a class="read-more" href={href}>Read more<span class="sr-only"> about {talk.title}</span></a>
+    </div>
+  </div>
+</article>

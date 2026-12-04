@@ -1,0 +1,81 @@
+---
+// One static page per talk, generated from talks.json at build time.
+import Base from '../../layouts/Base.astro';
+import { getTalks, slugify } from '../../lib/talks';
+
+export async function getStaticPaths() {
+  const talks = await getTalks();
+  return talks.map((talk) => ({
+    params: { id: talk.id },
+    props: { talk, others: talks.filter((t) => t.id !== talk.id) },
+  }));
+}
+
+const { talk, others } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const listUrl = `${base}talks-presentations/`;
+const sameEvent = others.filter((t) => t.event.id === talk.event.id);
+const sameTitle = others.filter((t) => t.title.replace(/^Lightning Talk:\s*/, '') === talk.title.replace(/^Lightning Talk:\s*/, ''));
+
+// Structured data so search engines and AI tools can read the talk as an Event.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: talk.title,
+  startDate: talk.iso,
+  description: talk.plainText || undefined,
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: { '@type': 'Place', name: talk.event.name, ...(talk.event.location ? { address: talk.event.location } : {}) },
+  superEvent: talk.event.url ? { '@type': 'Event', name: talk.event.name, url: talk.event.url } : undefined,
+  performer: talk.speakers.map((s) => ({ '@type': 'Person', name: s.name, url: s.profileUrl, worksFor: { '@type': 'Organization', name: "Don't Panic Labs" } })),
+  organizer: { '@type': 'Organization', name: "Don't Panic Labs", url: 'https://dontpaniclabs.com/' },
+  keywords: talk.topics.join(', '),
+};
+---
+<Base title={talk.title} description={talk.plainText.slice(0, 155)}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <article class="wrap detail">
+    <p class="crumb"><a href={listUrl}>← All talks and presentations</a></p>
+    <p class="talk-meta"><span class="pill pill-format">{talk.format}</span></p>
+    <h1>{talk.title}</h1>
+
+    <div class="speaker-row">
+      {talk.speakers.map((s) => (
+        <a class="speaker-card" href={s.profileUrl}>
+          <img src={s.photo} alt={s.photoAlt} width="64" height="64" />
+          <span>{s.name}</span>
+        </a>
+      ))}
+    </div>
+
+    <dl class="detail-facts">
+      <dt>When</dt><dd><time datetime={talk.iso}>{talk.displayDate}</time> (Central)</dd>
+      <dt>Event</dt><dd>{talk.event.url ? <a href={talk.event.url}>{talk.event.name}</a> : talk.event.name}</dd>
+      {talk.event.location && <><dt>Where</dt><dd>{talk.event.location}</dd></>}
+      {talk.topics.length > 0 && <><dt>Topics</dt><dd>{talk.topics.map((t, i) => <>{i > 0 && ', '}<a href={`${listUrl}?topics=${slugify(t)}`}>{t}</a></>)}</dd></>}
+      {talk.slidesUrl && <><dt>Slides</dt><dd><a href={talk.slidesUrl}>View slides</a></dd></>}
+      {talk.videoUrl && <><dt>Video</dt><dd><a href={talk.videoUrl}>Watch the recording</a></dd></>}
+    </dl>
+
+    {talk.description
+      ? <div class="detail-body" set:html={talk.description} />
+      : <p class="detail-body">Details for this session are coming soon.</p>}
+
+    {(sameTitle.length > 0 || sameEvent.length > 0) && (
+      <section class="related">
+        {sameTitle.length > 0 && (
+          <>
+            <h2>Also presented at</h2>
+            <ul>{sameTitle.map((t) => <li><a href={`${listUrl}${t.id}/`}>{t.event.name}</a> ({t.displayDate})</li>)}</ul>
+          </>
+        )}
+        {sameEvent.length > 0 && (
+          <>
+            <h2>More from {talk.event.name}</h2>
+            <ul>{sameEvent.map((t) => <li><a href={`${listUrl}${t.id}/`}>{t.title}</a>, {t.speakers.map((s) => s.name).join(', ')}</li>)}</ul>
+          </>
+        )}
+      </section>
+    )}
+  </article>
+</Base>

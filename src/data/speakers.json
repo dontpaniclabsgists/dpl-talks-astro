@@ -1,0 +1,65 @@
+[
+  {
+    "id": "anne-ruskamp",
+    "name": "Anne Ruskamp",
+    "profileUrl": "https://dontpaniclabs.com/aruskamp/",
+    "photo": "https://dontpaniclabs.com/wp-content/uploads/2023/07/aruskamp-150x150.webp",
+    "photoAlt": "Anne Ruskamp - Don't Panic Labs"
+  },
+  {
+    "id": "bill-udell",
+    "name": "Bill Udell",
+    "profileUrl": "https://dontpaniclabs.com/budell/",
+    "photo": "https://dontpaniclabs.com/wp-content/uploads/2023/07/budell-150x150.webp",
+    "photoAlt": "Bill Udell - Don't Panic Labs"
+  },
+  {
+    "id": "brian-zimmer",
+    "name": "Brian Zimmer",
+    "profileUrl": "https://dontpaniclabs.com/bzimmer/",
+    "photo": "https://dontpaniclabs.com/wp-content/uploads/2023/07/bzimmer-150x150.webp",
+    "photoAlt": "Brian Zimmer - Don't Panic Labs"
+  },
+  {
+    "id": "chad-michel",
+    "name": "Chad Michel",
+    "profileUrl": "https://dontpaniclabs.com/cmichel/",
+    "photo": "https://dontpaniclabs.com/wp-content/uploads/2023/07/cmichel-150x150.webp",
+    "photoAlt": "Chad Michel - Don't Panic Labs"
+  },
+  {
+    "id": "doug-durham",
+    "name": "Doug Durham",
+    "profileUrl": "https://dontpaniclabs.com/ddurham/",
+    "photo": "https://dontpaniclabs.com/wp-content/uploads/2023/07/ddurham-o-150x150.webp",
+    "photoAlt": "Doug Durham - Don't Panic Labs"
+  },
+  {
+    "id": "erin-smith",
+    "name": "Erin Smith",
+    "profileUrl": "https://dontpaniclabs.com/erin-case/",
+    "photo": "https://dontpaniclabs.com/wp-content/uploads/2025/02/ecase-150x150.webp",
+    "photoAlt": "Erin Smith - Don't Panic Labs"
+  },
+  {
+    "id": "lindsey-hruby-yardley",
+    "name": "Lindsey Hruby-Yardley",
+    "profileUrl": "https://dontpaniclabs.com/lhruby/",
+    "photo": "https://dontpaniclabs.com/wp-content/uploads/2026/11/lhruby_2026-150x150.webp",
+    "photoAlt": "Lindsey Hruby-Yardley - Don't Panic Labs"
+  },
+  {
+    "id": "ryan-downey",
+    "name": "Ryan Downey",
+    "profileUrl": "https://dontpaniclabs.com/?post_type=team&p=39624",
+    "photo": "https://dontpaniclabs.com/wp-content/uploads/2023/07/rdowney-150x150.webp",
+    "photoAlt": "Ryan Downey - Don't Panic Labs"
+  },
+  {
+    "id": "tim-frisch",
+    "name": "Tim Frisch",
+    "profileUrl": "https://dontpaniclabs.com/tfrisch/",
+    "photo": "https://dontpaniclabs.com/wp-content/uploads/2023/07/tfrisch-150x150.webp",
+    "photoAlt": "Tim Frisch - Don't Panic Labs"
+  }
+]
